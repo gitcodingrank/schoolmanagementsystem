@@ -2,6 +2,9 @@ package com.school.entity;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
@@ -34,11 +37,16 @@ public class Subject {
     private String description;
 
     private String createdBy;
-
+    
+    @CreationTimestamp
+    @Column(updatable = false)
     private LocalDateTime createdAt;
-
+    
+    @UpdateTimestamp
+    @Column(insertable = false)
     private LocalDateTime updatedAt;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "school_class_id")
     private SchoolClass schoolClass;

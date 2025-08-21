@@ -35,9 +35,9 @@ public class Student extends User {
     private SchoolClass schoolClass;
 
     @JsonIgnore
-    @ManyToOne
-    @JoinColumn(name = "section_id")
-    private Section section;
+    @ManyToMany
+    @JoinTable(name = "student_section", joinColumns = @JoinColumn(name="user_id"), inverseJoinColumns = @JoinColumn(name="section_id"))
+    private Set<Section> sections = new LinkedHashSet<>();
 
     @JsonIgnore
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL)

@@ -9,7 +9,6 @@ import com.school.entity.Teacher;
 
 @Repository
 public interface TeacherRepository extends JpaRepository<Teacher, Long> {
-	
 	Optional<Teacher> findByTeacherCode(String teacherCode);
 
 }

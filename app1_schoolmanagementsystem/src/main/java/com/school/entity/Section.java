@@ -3,6 +3,9 @@ package com.school.entity;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -31,30 +34,37 @@ public class Section {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer sectionId;
 	
-	@Enumerated(EnumType.STRING)
-	private SectionType type;
+	private String sectionName;
 	
+	@JsonIgnore
 	@ManyToOne
 	@JoinColumn(name="class_id")
 	private SchoolClass className;
 	
+	
+	@JsonIgnore
 	@ManyToMany
 	@JoinTable(name="section_teacher", joinColumns = @JoinColumn(name="section_id"), 
 	inverseJoinColumns = @JoinColumn(name="teacher_id"))
 	private Set<Teacher> teachers = new LinkedHashSet<>();
 	
+	@JsonIgnore
 	@OneToMany(mappedBy = "section")
 	private Set<ClassSchedule> classScheduleList = new LinkedHashSet<>();
 	
-	@OneToMany(mappedBy = "section")
+	@JsonIgnore
+	@ManyToMany(mappedBy = "sections", cascade = CascadeType.ALL)
 	private Set<Student> studentList = new LinkedHashSet<>();
 	
+	@JsonIgnore
 	@OneToMany(mappedBy = "section")
 	private Set<Assignment> assignmentList = new LinkedHashSet<>();
 	
+	@JsonIgnore
 	@OneToMany(mappedBy = "section")
 	private Set<Test> quizeList = new LinkedHashSet<>();
 	
+	@JsonIgnore
 	@OneToMany(mappedBy = "section")
 	private Set<Attendance> attendances = new LinkedHashSet<>();
 	

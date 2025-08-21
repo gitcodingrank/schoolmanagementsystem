@@ -24,6 +24,16 @@ public class TeacherServiceImpl implements TeacherService{
 		teacher.setTeacherCode(UserUtility.generateTeacherId());
 		return teacherRepository.save(teacher);
 	}
+	
+	@Override
+	public List<Teacher> bulkTeacherRegistration(List<Teacher> teachers) {
+		for(Teacher teacher: teachers) {
+			teacher.setRole(Role.TEACHER);
+			teacher.setTeacherCode(UserUtility.generateTeacherId());
+		}
+		return teacherRepository.saveAll(teachers);
+	}
+
 
 	@Override
 	public List<Teacher> getAllTeachers() throws UserNotFoundException {
@@ -33,9 +43,22 @@ public class TeacherServiceImpl implements TeacherService{
 	}
 
 	@Override
+	public Teacher getTeacherByTeacherCode(String teacherCode) throws UserNotFoundException {
+		return teacherRepository.findByTeacherCode(teacherCode).orElseThrow(()->new UserNotFoundException("Invalid teacher code "+teacherCode));
+	}
+	
+	@Override
 	public Teacher updateTeacherById(Teacher teacher) throws UserNotFoundException {
 		teacherRepository.findByTeacherCode(teacher.getTeacherCode()).orElseThrow(()->new UserNotFoundException("Invalid Teacher Id for updating.."));
 		return teacherRepository.save(teacher);
 	}
 
+	@Override
+	public Teacher deleteTeacherByTeacherCode(String teacherCode) throws UserNotFoundException {
+		Teacher teacher = getTeacherByTeacherCode(teacherCode);
+		teacherRepository.deleteById(teacher.getId());
+		return teacher;
+	}
+
+	
 }

@@ -5,6 +5,7 @@ import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -42,7 +43,7 @@ public class School {
 	private Set<Student> studentList = new LinkedHashSet<>();
 	
 	@JsonIgnore
-	@OneToMany(mappedBy = "school")
+	@OneToMany(mappedBy = "school", cascade = CascadeType.ALL, orphanRemoval = true)
 	private Set<SchoolClass> classList = new LinkedHashSet<>();
 	
 	@JsonIgnore

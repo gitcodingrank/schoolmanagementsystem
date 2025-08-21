@@ -23,6 +23,36 @@ public class GlobalExceptionHandler {
 	}
 	
 	
+	@ExceptionHandler(SchoolNotFoundException.class)
+	private ResponseEntity<MyError> schoolNotFoundExceptionHandler(SchoolNotFoundException snfe, WebRequest wr){
+		MyError error = new MyError(LocalDateTime.now(), snfe.getMessage(), wr.getDescription(false));
+		return new ResponseEntity<MyError>(error, HttpStatus.BAD_REQUEST);
+	}
+	
+	@ExceptionHandler(SchoolClassNotFoundException.class)
+	private ResponseEntity<MyError> schoolClassNotFoundExceptionHandler(SchoolClassNotFoundException scnfe, WebRequest wr){
+		MyError error = new MyError(LocalDateTime.now(), scnfe.getMessage(), wr.getDescription(false));
+		return new ResponseEntity<MyError>(error, HttpStatus.BAD_REQUEST);
+	}
+	
+	@ExceptionHandler(SectionNotFoundException.class)
+	private ResponseEntity<MyError> schoolClassNotFoundExceptionHandler(SectionNotFoundException snfe, WebRequest wr){
+		MyError error = new MyError(LocalDateTime.now(), snfe.getMessage(), wr.getDescription(false));
+		return new ResponseEntity<MyError>(error, HttpStatus.BAD_REQUEST);
+	}
+	
+	@ExceptionHandler(SubjectNotFoundException.class)
+	private ResponseEntity<MyError> subjectNotFoundExceptionHandler(SubjectNotFoundException snfe, WebRequest wr){
+		MyError error = new MyError(LocalDateTime.now(), snfe.getMessage(), wr.getDescription(false));
+		return new ResponseEntity<MyError>(error, HttpStatus.BAD_REQUEST);
+	}
+	
+	@ExceptionHandler(ClassScheduleNotFoundException.class)
+	private ResponseEntity<MyError> classScheduleNotFoundExceptionHandler(ClassScheduleNotFoundException csnfe, WebRequest wr){
+		MyError error = new MyError(LocalDateTime.now(), csnfe.getMessage(), wr.getDescription(false));
+		return new ResponseEntity<MyError>(error, HttpStatus.BAD_REQUEST);
+	}
+	
 	@ExceptionHandler(NoHandlerFoundException.class)
 	private ResponseEntity<MyError> noHandlerFoundExecptionHandler( NoHandlerFoundException nhfe, WebRequest wr){
 		MyError error = new MyError(LocalDateTime.now(), nhfe.getMessage(), wr.getDescription(false));
