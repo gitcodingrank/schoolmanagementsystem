@@ -9,5 +9,7 @@ public class App1SchoolmanagementsystemApplication{
 	public static void main(String[] args) {
 		SpringApplication.run(App1SchoolmanagementsystemApplication.class, args);
 	}
+	
+	//Here is everything that is required to develop the application
 
 }
