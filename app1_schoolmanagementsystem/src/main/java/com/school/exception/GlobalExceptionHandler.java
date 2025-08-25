@@ -86,8 +86,8 @@ public class GlobalExceptionHandler {
 	
 	@ExceptionHandler(Exception.class)
 	private ResponseEntity<MyError> anyExeceptionHandler(Exception e, WebRequest wr){
-		MyError error	 = new MyError(LocalDateTime.now(), e.getMessage(), wr.getDescription(false));
-		return new ResponseEntity<MyError>(error, HttpStatus.BAD_REQUEST);
+		MyError myerror	 = new MyError(LocalDateTime.now(), e.getMessage(), wr.getDescription(false));
+		return new ResponseEntity<MyError>(myerror, HttpStatus.BAD_REQUEST);
 	}
 
 }
